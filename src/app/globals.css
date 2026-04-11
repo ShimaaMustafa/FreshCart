@@ -126,4 +126,12 @@
   html {
     @apply font-sans;
   }
+  button, a{
+    @apply cursor-pointer ;
+  }
+  @layer utilities {
+    .container{
+      @apply mx-auto;
+    }
+  }
 }
