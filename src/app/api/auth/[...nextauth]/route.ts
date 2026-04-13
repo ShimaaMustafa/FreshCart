@@ -2,7 +2,7 @@ import apiServices from "@/services/api"
 import NextAuth from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 
-const handler = NextAuth({
+export const authOptions = {
     providers: [
         CredentialsProvider({
             // The name to display on the sign in form (e.g. 'Sign in with...')
@@ -53,8 +53,9 @@ const handler = NextAuth({
     },
     secret: process.env.AUTH_SECRET,
     session: {
-        strategy: 'jwt'
+        strategy: 'jwt' as any 
     }
-})
+};
+const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST }

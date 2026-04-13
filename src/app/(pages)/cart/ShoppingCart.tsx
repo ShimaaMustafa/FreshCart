@@ -96,7 +96,7 @@ const ShoppingCart = ({cart}: { cart: AddToCartResponse}) => {
           <div className="lg:col-span-2">
             <div className="space-y-4">
               {innerCart?.data?.products?.map((item) => (
-                <CartProduct  removeItem={ removeItem} item={item} updateProductCount={updateProductCount}/>
+                <CartProduct key={item._id} removeItem={ removeItem} item={item} updateProductCount={updateProductCount}/>
               ))}
             </div>
           </div>

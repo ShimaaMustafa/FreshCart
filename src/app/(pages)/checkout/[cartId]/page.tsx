@@ -26,7 +26,7 @@ export default function Checkout() {
     }
 
     return (
-    <div>
+    <div className="container mx-auto py-10">
     <div className="max-w-3xl mx-auto grid gap-4">
         <h1 className="text-3xl font-extrabold">Checkout</h1>
         <div className="">

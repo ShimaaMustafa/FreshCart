@@ -46,7 +46,7 @@ export default function Navbar ({ className }: NavbarProps) {
               alt="Shadcn UI Navbar"
             />
             <span className="text-lg font-semibold tracking-tighter">
-              TECHMART
+              FreshCart
             </span>
           </Link>
           <NavigationMenu className="hidden lg:block">
@@ -54,10 +54,19 @@ export default function Navbar ({ className }: NavbarProps) {
 
               <NavigationMenuItem>
                 <Link
+                  href="/"
+                  className={navigationMenuTriggerStyle()}
+                >
+                  Home
+                </Link>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <Link
                   href="/products"
                   className={navigationMenuTriggerStyle()}
                 >
-                  Products
+                  Shop
                 </Link>
               </NavigationMenuItem>
 
@@ -109,7 +118,7 @@ export default function Navbar ({ className }: NavbarProps) {
               >
                 Sign in
               </Button>
-              <Button>Start for free</Button>
+              <Button onClick={() => router.push("/products")}>Start for free</Button>
             </div>
           ) : (
             <div className="hidden items-center gap-4 lg:flex">

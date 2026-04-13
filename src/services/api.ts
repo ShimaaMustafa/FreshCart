@@ -8,13 +8,12 @@ import { OrdersResponse } from "@/types/OrdersResponse";
 import { jwtDecode } from "jwt-decode";
 import { getHeaders } from "./getHeaders";
 import { fetchWithAuth } from "./fetchWithAuth";
+import { IBrand } from "@/interfaces/IBrand";
+import { ICategory } from "@/interfaces/ICategory";
 
 class ApiServices{
     #BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
-    // #headers = {
-    //             'content-type':'application/json',
-    //             token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmFjY2Y2MTcxMzlhZWEyYjA4ZjZjNiIsIm5hbWUiOiJBaG1lZCBzYW1pciIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzczODQ5ODQ2LCJleHAiOjE3ODE2MjU4NDZ9.z64y_A_4CYpq2iIIGKFCPfSTLV_SRgUpQfsvValUkXo',
-    //         }
+    
 
     async getProdects(): Promise<IProduct[]> {
         const response = await fetch(this.#BASE_URL + '/api/v1/products')
@@ -28,7 +27,7 @@ class ApiServices{
     return product;
 }
     async addProductToCart(productId: string): Promise<AddToCartResponse>{
-        const response = await fetchWithAuth(this.#BASE_URL + '/api/v2/cart',{
+        const response = await fetchWithAuth(this.#BASE_URL + '/api/v1/cart',{
             method:'post',
             body: JSON.stringify({
                 productId: productId
@@ -39,7 +38,7 @@ class ApiServices{
     }
 
     async getCart(): Promise<AddToCartResponse>{
-        const response = await fetchWithAuth(this.#BASE_URL + '/api/v2/cart',{
+        const response = await fetchWithAuth(this.#BASE_URL + '/api/v1/cart',{
             // headers:this.#headers
         })
         const data = await response.json()
@@ -47,7 +46,7 @@ class ApiServices{
     }
 
     async removeProductFromCart(productId: string){
-    const response = await fetchWithAuth(this.#BASE_URL + '/api/v2/cart/'+ productId, {
+    const response = await fetchWithAuth(this.#BASE_URL + '/api/v1/cart/'+ productId, {
         method:'delete',
         // headers: this.#headers
     })
@@ -56,7 +55,7 @@ class ApiServices{
     }
 
     async clearCart(): Promise<any>{
-        const response = await fetchWithAuth(this.#BASE_URL + '/api/v2/cart', {
+        const response = await fetchWithAuth(this.#BASE_URL + '/api/v1/cart', {
             method: 'delete',
             // headers: this.#headers
         })
@@ -65,7 +64,7 @@ class ApiServices{
     }
 
     async updateProductCount(productId: string , count: number ):Promise<AddToCartResponse>{
-    const response = await fetchWithAuth(this.#BASE_URL + '/api/v2/cart/' + productId, {
+    const response = await fetchWithAuth(this.#BASE_URL + '/api/v1/cart/' + productId, {
         // headers: this.#headers,
         method:'put',
         body: JSON.stringify({
@@ -106,7 +105,6 @@ class ApiServices{
         return data
     }
 
-    
     async signIn(email: string, password: string): Promise<SignInResponse> {
         const response = await fetchWithAuth(this.#BASE_URL + "/api/v1/auth/signin", {
             method: 'post',
@@ -119,20 +117,40 @@ class ApiServices{
         const data = await response.json()
         return data;
     }
+
+    async signUp(name: string, email: string, password: string): Promise<SignInResponse> {
+        const response = await fetchWithAuth(this.#BASE_URL + "/api/v1/auth/signup", {
+            method: 'post',
+            // headers: this.#headers,
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+        })
+        const data = await response.json()
+        return data;
+    }
+
+    async allBrands(): Promise<IBrand[]> {
+        const response = await fetch(this.#BASE_URL + "/api/v1/brands")
+        const data = await response.json()
+        return data.data;
+    }
+
+    async getbrandDetails(brandId: string): Promise<IBrand> {
+    const response = await fetch(this.#BASE_URL + "/api/v1/brands/" + brandId)
+    const data = await response.json()
+    console.log('pompom =' + JSON.stringify(response));
     
-    // {
-    //     return await fetch(this.#BASE_URL +'/api/v1/orders/checkout-session/'+ cartId + '?url=http://localhost:3000', {
-    //         method: 'post',
-    //         body: JSON.stringify({
-    //         "shippingAddress":{
-    //         "details": "details",
-    //         "phone": "01010700999",
-    //         "city": "Cairo"
-    //         }
-    //         }),
-    //         headers: this.#headers
-    //     }).then(res => res.json())
-    // }
+    return data.data;
+}
+
+async getCategories(): Promise<ICategory[]> {
+    const response = await fetch(this.#BASE_URL + "/api/v1/categories")
+    const data: ResponseType<ICategory> = await response.json()
+    return data.data;
+}
 }
 const apiServices = new ApiServices()
 export default apiServices;

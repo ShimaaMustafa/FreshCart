@@ -68,8 +68,8 @@ export function ProductCard({
     setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
   };
   
-      const {setCartCount} = useContext(cartContext);
-  const handleAddToCart = async () => {
+    const {setCartCount} = useContext(cartContext);
+    const handleAddToCart = async () => {
     if (isAddedToCart) return;
     setIsAddingToCart(true);
     const response = await apiServices.addProductToCart(id);

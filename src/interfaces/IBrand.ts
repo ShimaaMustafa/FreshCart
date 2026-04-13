@@ -1,6 +1,8 @@
 export interface IBrand {
     _id: string;
     name: string;
-    slug: string;
+    slug?: string;
     image: string;
+    createdAt?: string;
+    updatedAt?: string;
 }

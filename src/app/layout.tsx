@@ -84,7 +84,7 @@ export default function RootLayout({
       >
         <ProvidersWrapper>
           <Navbar />
-          <div className="container mx-auto py-10">{children}</div>
+          <div className="py-10">{children}</div>
           <Toaster />
           <Footer />
         </ProvidersWrapper>

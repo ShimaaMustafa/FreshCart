@@ -48,6 +48,7 @@ export default function SignIn() {
     }
 
     return (
+        <div className="container mx-auto py-10">
     <Card className="w-full sm:max-w-md mx-auto">
     <CardHeader>
         <CardTitle>Welcome Back!</CardTitle>
@@ -100,11 +101,12 @@ export default function SignIn() {
                 )}
     <CardFooter>
         <Field orientation="horizontal" >
-        <Button disabled={isLoading} type="submit" form="form-rhf-demo">
+        <Button disabled={isLoading} type="submit" form="signin-form">
             {isLoading ? "Loading..." : "Submit"}
         </Button>
         </Field>
     </CardFooter>
     </Card>
+    </div>
     );
 }
