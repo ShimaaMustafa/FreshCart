@@ -1,5 +1,7 @@
 import apiServices from "@/services/api"
-import NextAuth from "next-auth"
+import { Session } from"next-auth";
+import NextAuth, { User } from "next-auth"
+import { JWT } from "next-auth/jwt";
 import CredentialsProvider from "next-auth/providers/credentials"
 
 export const authOptions = {
@@ -38,12 +40,13 @@ export const authOptions = {
         signIn: '/auth/signin'
     },
     callbacks: {
-        async session({ session, token }) {
-            session.user.role = token.role as string;
-            session.user.token = token.token as string;
+        async session({ session, token }: { session: Session; token: JWT }) {
+                session.user.role = token.role as string;
+                session.user.token = token.token as string;
+            
             return session;
         },
-        async jwt({ token, user }) {
+        async jwt({ token, user }: { token: JWT; user: User }) {
             if (user) {
                 token.token = user.token;
                 token.role = user.role;
